@@ -188,7 +188,7 @@ func _update_gauge() -> void:
 func _on_area_entered(area: Area2D) -> void:
 	var drop: Area2D = area
 	var kind: Variant = drop.get("kind")
-	if kind == 0:
+	if kind == FallingObject.Kind.SPIKE:
 		hit_spike.emit()
 	else:
 		got_coin.emit(drop)
